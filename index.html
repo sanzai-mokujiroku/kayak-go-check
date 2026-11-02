@@ -320,7 +320,7 @@
   <p class="credit">
     気象・海象データ：Powered by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>）<br>
     潮汐データ：<a href="https://tide736.net/" target="_blank" rel="noopener">tide736.net</a>（気象庁 潮位表をもとに算出）<br>
-    <span style="opacity:.7">版 2026-11-02 v15（雨の予報を表示。判定には使わず参考表示のみ）</span>
+    <span style="opacity:.7">版 2026-11-02 v16（「一日の海」に時間ごとの雨を追加・雨なしで出られる時間を表示。判定には使わず参考表示のみ）</span>
   </p>
 </div>
 
@@ -574,6 +574,14 @@ function seaChart(a){
       SY=220; H=256;
     }
   }
+  // 雨：時間ごとのます（多いほど濃い青）。判定には使わない
+  if(R.some(r=>r.rain!=null)){
+    g+=t(X0-4,SY+12,'雨');
+    R.forEach((r,i)=>{ const v=r.rain||0, on=v>=RAIN_SHOW;
+      g+=`<rect x="${(X0+st*i+1).toFixed(1)}" y="${SY}" width="${(st-2).toFixed(1)}" height="16" rx="2" fill="${on?'#2f6ea8':'#eef2f6'}" opacity="${on?Math.min(1,.35+v/4).toFixed(2):1}"/>`;
+      if(on) g+=t(cx(i),SY+11.5,v>=10?v.toFixed(0):v.toFixed(1),'middle','#fff',8.5); });
+    SY+=22; H+=22;
+  }
   // 判定の帯
   const C={GO:'#3f9f6b',CAUTION:'#e0a028',STOP:'#d65a5f'};
   R.forEach((r,i)=>{ g+=`<rect x="${(X0+st*i+1).toFixed(1)}" y="${SY}" width="${(st-2).toFixed(1)}" height="16" rx="2" fill="${C[r.verdict]}"/>`;
@@ -608,12 +616,13 @@ function renderDay(a){
   // 一日の帯（この道具だけの部品）
   const cells=a.rows.map(r=>`<div class="cell ${r.verdict}${r.thunder?' bolt':''}" title="${r.h}時：${VLABEL[r.verdict]}"><i></i><span>${r.h}</span></div>`).join('');
   const goHours=a.rows.filter(r=>r.verdict==='GO').map(r=>r.h);
-  const stripNote = goHours.length ? `出られそう ${goHours.length}時間` : '出られそうな時間なし';
+  const dryGo=a.rows.filter(r=>r.verdict==='GO'&&!(r.rain!=null&&r.rain>=RAIN_SHOW)).map(r=>r.h);
+  const stripNote = goHours.length ? `出られそう ${goHours.length}時間${a.rainRows.length?`（雨なし ${dryGo.length}時間）`:''}` : '出られそうな時間なし';
 
   // 注意（一行ずつ）
   const notes=[];
   if(a.thunderHours.length) notes.push(`<div class="note stop">${a.thunderHours.map(h=>`${h}時台`).join('・')}に雷の予報。その時間帯は絶対に出ないでください。</div>`);
-  if(a.rainRows.length) notes.push(`<div class="note">${a.rainRows.map(r=>`${r.h}時台`).join('・')}に<b>雨</b>の予報（多いところで1時間${Math.max(...a.rainRows.map(r=>r.rain)).toFixed(1)}mm）。雨は判定に入れていません。濡れる・冷える・視界が悪くなる点を考えて決めてください。</div>`);
+  if(a.rainRows.length) notes.push(`<div class="note">${a.rainRows.map(r=>`${r.h}時台`).join('・')}に<b>雨</b>の予報（多いところで1時間${Math.max(...a.rainRows.map(r=>r.rain)).toFixed(1)}mm）。雨は判定に入れていません。濡れる・冷える・視界が悪くなる点を考えて決めてください。${goHours.length?(dryGo.length?`<br><b>雨なしで出られそうな時間：${dryGo.map(h=>`${h}時台`).join('・')}</b>`:'<br>出られそうな時間は、どれも雨の予報です。'):''}</div>`);
   if(a.retreat!=null) notes.push(`<div class="note">${a.retreat}時から条件が悪くなります。出るなら${a.retreat}時より前に岸へ向かって漕ぎ始めましょう。</div>`);
   else if(a.overall==="GO") notes.push(`<div class="note calm">${MY_FROM}〜${MY_TO}時を通して、比較的穏やかな見込みです。</div>`);
   if(a.swellRows.length) notes.push(`<div class="note">周期${a.maxSwellPeriod.toFixed(0)}秒前後の<b>うねり</b>が入ります。沖では小さく見えても、浜に寄ると盛り上がって崩れます。出る瞬間と上がる瞬間に注意。</div>`);
