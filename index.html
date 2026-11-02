@@ -5,19 +5,19 @@
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>カヤック出艇判断｜今日出ていい？風速・波高を1時間ごとに判定</title>
-<meta name="description" content="風速3m/s以下・波高0.5m未満ならGO、風速5m/s以上か波高0.5m以上ならSTOP。今日から10日先まで1時間ごとに判定し、浜で波が立つ「うねり」と雷も確認。登録不要・無料、現在地で全国対応。">
+<meta name="description" content="風速3m/s以下・波高0.5m未満ならGO、風速5m/s以上か波高0.5m以上ならSTOP。今日から10日先まで1時間ごとに判定し、浜で波が立つ「うねり」と雷、雨の予報も確認。登録不要・無料、現在地で全国対応。">
 <link rel="canonical" href="https://sanzai-mokujiroku.github.io/kayak-go-check/">
 <!-- OGP（SNS共有時の見え方） -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="カヤック釣りの無料ツール">
 <meta property="og:title" content="カヤック出艇判断｜今日出ていい？風速・波高を1時間ごとに判定">
-<meta property="og:description" content="風速3m/s以下・波高0.5m未満ならGO、風速5m/s以上か波高0.5m以上ならSTOP。今日から10日先まで1時間ごとに判定し、浜で波が立つ「うねり」と雷も確認。登録不要・無料、現在地で全国対応。">
+<meta property="og:description" content="風速3m/s以下・波高0.5m未満ならGO、風速5m/s以上か波高0.5m以上ならSTOP。今日から10日先まで1時間ごとに判定し、浜で波が立つ「うねり」と雷、雨の予報も確認。登録不要・無料、現在地で全国対応。">
 <meta property="og:url" content="https://sanzai-mokujiroku.github.io/kayak-go-check/">
 <meta property="og:image" content="https://sanzai-mokujiroku.github.io/kayak-go-check/icon-512.png">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="カヤック出艇判断｜今日出ていい？風速・波高を1時間ごとに判定">
-<meta name="twitter:description" content="風速3m/s以下・波高0.5m未満ならGO、風速5m/s以上か波高0.5m以上ならSTOP。今日から10日先まで1時間ごとに判定し、浜で波が立つ「うねり」と雷も確認。登録不要・無料、現在地で全国対応。">
+<meta name="twitter:description" content="風速3m/s以下・波高0.5m未満ならGO、風速5m/s以上か波高0.5m以上ならSTOP。今日から10日先まで1時間ごとに判定し、浜で波が立つ「うねり」と雷、雨の予報も確認。登録不要・無料、現在地で全国対応。">
 <meta name="twitter:image" content="https://sanzai-mokujiroku.github.io/kayak-go-check/icon-512.png">
 <meta name="theme-color" content="#0e294e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -139,7 +139,7 @@
   .hrow .over{color:var(--stop);font-weight:700}
   .hdir{color:var(--muted);font-size:13px}
   .htags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;margin:-6px 0 8px}
-  .htags .t-bolt{color:var(--stop-ink);font-weight:700} .htags .t-off{color:var(--caution-ink);font-weight:600} .htags .t-swell{color:#0a5a96;font-weight:600}
+  .htags .t-bolt{color:var(--stop-ink);font-weight:700} .htags .t-off{color:var(--caution-ink);font-weight:600} .htags .t-swell{color:#0a5a96;font-weight:600} .htags .t-rain{color:#3b5a78;font-weight:600}
   .pill{justify-self:end;display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
   .pill.GO{background:var(--go-bg);color:var(--go-ink)} .pill.CAUTION{background:var(--caution-bg);color:var(--caution-ink)} .pill.STOP{background:var(--stop-bg);color:var(--stop-ink)}
   /* 潮 */
@@ -186,6 +186,7 @@
   details.hours[open]>summary::after{content:"−"}
   .offshore{color:var(--caution-ink);font-weight:600;white-space:nowrap}
   .swell{color:#0a5a96;font-weight:600;white-space:nowrap}
+  .rain{color:#3b5a78;font-weight:600;white-space:nowrap}
   .disclaimer{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:12px 14px;font-size:12.5px;color:var(--text);margin:14px 0;line-height:1.7}
   .disclaimer b{color:var(--stop)}
   .credit{font-size:11px;color:var(--muted);text-align:center;line-height:1.8} .credit a{color:var(--muted)}
@@ -279,6 +280,7 @@
         <tr><th>風</th><td>風速3.0m/s以下でGO。5.0m/sを超えるとSTOP</td></tr>
         <tr><th>波</th><td>波高0.5mを超えるとSTOP</td></tr>
         <tr><th>雷</th><td>雷の予報（WMOコード95・96・99）が出ていればSTOP</td></tr>
+        <tr><th>雨</th><td>1時間に0.5mm以上の雨予報がある時間を表示します（日本の気象庁系の予報を使用）。<b>判定（GO/STOP）には使っていません</b>。出るかどうかは、濡れ・冷え・視界を考えてご自身で決めてください</td></tr>
         <tr><th>うねり</th><td>周期8秒以上・高さ0.2m以上のうねりが入る時間は、ほかがGOでもCAUTIONに。沖では穏やかに見えても、浜に寄ると盛り上がって崩れるためです（富山湾では主に冬、北の海の嵐で生まれたうねりが半日〜1日かけて届き、風が収まったころに突然高くなる「<a href="https://www.data.jma.go.jp/toyama/document/yorimawari.html" target="_blank" rel="noopener">寄り回り波</a>」が知られています。富山地方気象台）</td></tr>
         <tr><th>予報割れ</th><td>2種類の予報モデル（日本のJMA系と、アメリカのGFS系）を同時に取得し、両者の差が大きい時は「予報が割れている」と表示します</td></tr>
       </table>
@@ -318,7 +320,7 @@
   <p class="credit">
     気象・海象データ：Powered by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>）<br>
     潮汐データ：<a href="https://tide736.net/" target="_blank" rel="noopener">tide736.net</a>（気象庁 潮位表をもとに算出）<br>
-    <span style="opacity:.7">版 2026-10-31 v14（寄り回り波の説明を気象台の資料に合わせて「主に冬」に修正）</span>
+    <span style="opacity:.7">版 2026-11-02 v15（雨の予報を表示。判定には使わず参考表示のみ）</span>
   </p>
 </div>
 
@@ -355,6 +357,7 @@ const DEFAULT_LOC = {lat:36.80, lon:137.20, name:"富山湾（既定）"};
 const WIND_GO=3.0, WIND_STOP=5.0, WAVE_STOP=0.5;
 const SWELL_PERIOD=8.0, SWELL_MIN=0.2;          // 周期8秒以上・高さ0.2m以上のうねり＝浜で波が立つおそれ（GO→CAUTION）
 const THUNDER_CODES=[95,96,99];                  // WMO 雷コード
+const RAIN_SHOW=0.5;                             // 1時間にこれ以上の雨予報で「雨」と表示（判定には使わない）
 const DIV_BASE=2.5, DIV_PER_DAY=0.5;             // 予報割れ（JMA系 vs GFS系）判定
 
 const COMPASS=['北','北北東','北東','東北東','東','東南東','南東','南南東','南','南南西','南西','西南西','西','西北西','北西','北北西'];
@@ -394,7 +397,7 @@ async function getJSON(url){ const r=await fetch(url); if(!r.ok) throw new Error
 async function fetchWeather(lat,lon){
   const base=`latitude=${lat}&longitude=${lon}&timezone=${TZ}&forecast_days=${FORECAST_DAYS}`;
   const wxUrl=`https://api.open-meteo.com/v1/forecast?${base}`
-    +`&hourly=wind_speed_10m,wind_direction_10m,weather_code&models=jma_seamless,gfs_seamless&wind_speed_unit=ms`;
+    +`&hourly=wind_speed_10m,wind_direction_10m,weather_code,precipitation&models=jma_seamless,gfs_seamless&wind_speed_unit=ms`;
   const marUrl=`https://marine-api.open-meteo.com/v1/marine?${base}&hourly=wave_height,swell_wave_height,swell_wave_period`;
   const [wx,mar]=await Promise.all([getJSON(wxUrl),getJSON(marUrl).catch(e=>{console.warn("marine fail",e);return null;})]);
   return {wx,mar};
@@ -434,6 +437,7 @@ function assessDay(data,dayOffset){
   const wj=wx.hourly.wind_speed_10m_jma_seamless, wg=wx.hourly.wind_speed_10m_gfs_seamless;
   const dj=wx.hourly.wind_direction_10m_jma_seamless;
   const cj=wx.hourly.weather_code_jma_seamless, cg=wx.hourly.weather_code_gfs_seamless;
+  const pj=wx.hourly.precipitation_jma_seamless||[], pg=wx.hourly.precipitation_gfs_seamless||[];
   const mt=mar?mar.hourly.time:[], mwave=mar?mar.hourly.wave_height:[];
   const mswh=mar&&mar.hourly.swell_wave_height?mar.hourly.swell_wave_height:[], mswp=mar&&mar.hourly.swell_wave_period?mar.hourly.swell_wave_period:[];
 
@@ -448,7 +452,8 @@ function assessDay(data,dayOffset){
     const sh=mi>=0?(mswh[mi]??null):null, sp=mi>=0?(mswp[mi]??null):null;
     const swell=isLongSwell(sh,sp);
     const thunder=THUNDER_CODES.includes(cj[i])||THUNDER_CODES.includes(cg[i]);
-    rows.push({h,w,dir:dj[i],wave,sh,sp,swell,thunder,off:offshoreLevel(dj[i]),verdict:hourVerdict(w,wave,thunder,swell)});
+    const rain=pj[i]??pg[i]??null;  // 雨は日本の予報（JMA系）を優先。判定には使わず表示だけ
+    rows.push({h,w,dir:dj[i],wave,sh,sp,swell,thunder,rain,off:offshoreLevel(dj[i]),verdict:hourVerdict(w,wave,thunder,swell)});
   }
 
   // 予報割れ（信頼度）
@@ -470,6 +475,9 @@ function assessDay(data,dayOffset){
 
   // 雷の時間帯
   const thunderHours=rows.filter(r=>r.thunder).map(r=>r.h);
+  // 雨の時間帯（表示のみ）
+  const rainRows=rows.filter(r=>r.rain!=null&&r.rain>=RAIN_SHOW);
+  const rainTotal=rows.reduce((s,r)=>s+(r.rain||0),0);
 
   // 根拠テキスト
   let reasons=[];
@@ -494,7 +502,7 @@ function assessDay(data,dayOffset){
   }
 
   return {dayOffset,dateStr,rows,overall,maxWind,maxWave,anyWave,retreat,thunderHours,reasons,
-    lowConfidence,divAvg,tides,swellRows,maxSwellPeriod};
+    lowConfidence,divAvg,tides,swellRows,maxSwellPeriod,rainRows,rainTotal};
 }
 
 //=================== 描画 ===================
@@ -584,6 +592,7 @@ function renderDay(a){
     const wover=r.w>=WIND_STOP?'over':''; const vover=(r.wave!=null&&r.wave>=WAVE_STOP)?'over':'';
     const tags=[];
     if(r.thunder) tags.push('<span class="t-bolt">雷の予報</span>');
+    if(r.rain!=null&&r.rain>=RAIN_SHOW) tags.push(`<span class="t-rain">雨 ${r.rain.toFixed(1)}mm</span>`);
     if(r.off===2) tags.push('<span class="t-off">沖向きの風</span>'); else if(r.off===1) tags.push('<span class="t-off" style="opacity:.8">やや沖向きの風</span>');
     if(r.swell) tags.push(`<span class="t-swell">うねり ${r.sp.toFixed(0)}秒</span>`);
     return `<div class="hrow num">
@@ -604,6 +613,7 @@ function renderDay(a){
   // 注意（一行ずつ）
   const notes=[];
   if(a.thunderHours.length) notes.push(`<div class="note stop">${a.thunderHours.map(h=>`${h}時台`).join('・')}に雷の予報。その時間帯は絶対に出ないでください。</div>`);
+  if(a.rainRows.length) notes.push(`<div class="note">${a.rainRows.map(r=>`${r.h}時台`).join('・')}に<b>雨</b>の予報（多いところで1時間${Math.max(...a.rainRows.map(r=>r.rain)).toFixed(1)}mm）。雨は判定に入れていません。濡れる・冷える・視界が悪くなる点を考えて決めてください。</div>`);
   if(a.retreat!=null) notes.push(`<div class="note">${a.retreat}時から条件が悪くなります。出るなら${a.retreat}時より前に岸へ向かって漕ぎ始めましょう。</div>`);
   else if(a.overall==="GO") notes.push(`<div class="note calm">${MY_FROM}〜${MY_TO}時を通して、比較的穏やかな見込みです。</div>`);
   if(a.swellRows.length) notes.push(`<div class="note">周期${a.maxSwellPeriod.toFixed(0)}秒前後の<b>うねり</b>が入ります。沖では小さく見えても、浜に寄ると盛り上がって崩れます。出る瞬間と上がる瞬間に注意。</div>`);
@@ -633,7 +643,7 @@ function renderDay(a){
       <div class="fact"><div class="k">最大風速</div><div class="v ${windOver?'over':''}">${a.maxWind.toFixed(1)}<small>m/s</small></div><div class="c">5未満でOK</div></div>
       <div class="fact"><div class="k">最大波高</div><div class="v ${waveOver?'over':''}">${a.anyWave?a.maxWave.toFixed(2):'—'}<small>${a.anyWave?'m':''}</small></div><div class="c">0.5未満でOK</div></div>
       <div class="fact"><div class="k">うねり</div><div class="v">${a.swellRows.length?`${a.maxSwellPeriod.toFixed(0)}<small>秒</small>`:'なし'}</div><div class="c">周期8秒以上で注意</div></div>
-      <div class="fact"><div class="k">雷</div><div class="v ${a.thunderHours.length?'over':''}">${a.thunderHours.length?'あり':'なし'}</div><div class="c">あればやめる</div></div>
+      <div class="fact"><div class="k">雷・雨</div><div class="v ${a.thunderHours.length?'over':''}">${a.thunderHours.length?'雷あり':a.rainRows.length?`雨<small>${a.rainTotal.toFixed(1)}mm</small>`:'なし'}</div><div class="c">雷はやめる・雨は参考</div></div>
     </div>
     <div class="sea">
       <p class="k"><span>一日の海（${MY_FROM}〜${MY_TO}時）</span><span>${stripNote}</span></p>
@@ -661,6 +671,7 @@ function renderWeek(data){
     const tt=tideTypeOf(data,a.dateStr);
     const subs=[];
     if(a.thunderHours.length) subs.push('<span style="color:var(--stop-ink);font-weight:700">雷の予報</span>');
+    if(a.rainRows.length) subs.push(`<span class="rain">雨${a.rainRows.length}時間</span>`);
     if(a.rows.some(r=>r.off===2)) subs.push('<span class="offshore">沖向きの風あり</span>');
     if(a.swellRows.length) subs.push(`<span class="swell">うねり${a.maxSwellPeriod.toFixed(0)}秒</span>`);
     if(a.lowConfidence) subs.push('予報が割れています');
@@ -694,9 +705,10 @@ function shareTextDay(off){
   lines.push(hitokoto(a));
   lines.push(`風 最大${a.maxWind.toFixed(1)}m/s ／ 波 最大${a.anyWave?a.maxWave.toFixed(2)+'m':'—'}${tt?' ／ '+tt:''}`);
   for(const r of a.rows){
-    lines.push(`${pad(r.h)}時 風${r.w.toFixed(1)}m/s ${dirText(r.dir)}${r.off===2?'(沖向き)':''} 波${r.wave!=null?r.wave.toFixed(2)+'m':'—'}${r.swell?' うねり'+r.sp.toFixed(0)+'秒':''} ${r.verdict}`);
+    lines.push(`${pad(r.h)}時 風${r.w.toFixed(1)}m/s ${dirText(r.dir)}${r.off===2?'(沖向き)':''} 波${r.wave!=null?r.wave.toFixed(2)+'m':'—'}${r.swell?' うねり'+r.sp.toFixed(0)+'秒':''}${r.rain!=null&&r.rain>=RAIN_SHOW?' 雨'+r.rain.toFixed(1)+'mm':''} ${r.verdict}`);
   }
   if(a.thunderHours.length) lines.push(`⚡雷の予報：${a.thunderHours.map(h=>pad(h)+'時台').join('・')}`);
+  if(a.rainRows.length) lines.push(`☔雨の予報：${a.rainRows.map(r=>pad(r.h)+'時台').join('・')}`);
   lines.push('— カヤック出艇判断チェック https://sanzai-mokujiroku.github.io/kayak-go-check/');
   return lines.join('\n');
 }
